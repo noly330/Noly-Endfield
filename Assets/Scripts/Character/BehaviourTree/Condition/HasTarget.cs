@@ -1,20 +1,18 @@
 using BehaviorDesigner.Runtime.Tasks;
 using UnityEngine;
+using Endfield;
 
-namespace Endfield
+[TaskCategory("Character")]
+
+public class HasTarget : Conditional
 {
-    [TaskCategory("Character")]
+    private CharacterAIController _controller;
+    public override void OnAwake() => _controller = GetComponent<CharacterAIController>();
 
-    public class HasTarget : Conditional
+    public override TaskStatus OnUpdate()
     {
-        private CharacterAIController _controller;
-        public override void OnAwake() => _controller = GetComponent<CharacterAIController>();
-
-        public override TaskStatus OnUpdate()
-        {
-            return _controller.CurrentTarget != null
-                ? TaskStatus.Success : TaskStatus.Failure;
-        }
-
+        return _controller.CurrentTarget != null
+            ? TaskStatus.Success : TaskStatus.Failure;
     }
+
 }

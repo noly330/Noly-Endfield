@@ -1,18 +1,17 @@
 using BehaviorDesigner.Runtime.Tasks;
-namespace Endfield
+using Endfield;
+
+[TaskCategory("Character")]
+public class Idle : Action
 {
-    [TaskCategory("Character")]
-    public class Idle : Action
+    private CharacterAIController _controller;
+
+    public override void OnAwake() => _controller = GetComponent<CharacterAIController>();
+
+    public override TaskStatus OnUpdate()
     {
-        private CharacterAIController _controller;
+        _controller.Stop();
 
-        public override void OnAwake() => _controller = GetComponent<CharacterAIController>();
-
-        public override TaskStatus OnUpdate()
-        {
-            _controller.Stop();
-
-            return TaskStatus.Running;
-        }
+        return TaskStatus.Running;
     }
 }
