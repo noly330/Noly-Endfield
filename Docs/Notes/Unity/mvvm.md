@@ -66,7 +66,6 @@ ViewModel.DoSomething(arg);                         // 4 用户操作只调 VM
 
 - [ ] `BaseWidget` 还没接 ViewModel（CombatHUD 的 `LinkBannerWidget` / `LinkQueueWidget`）
 - [ ] `TopToolBarView` 仍是逐按钮 `AddListener`，未改 Command
-- [ ] `OperatorPreview` 三处资源问题未修：`Dispose` 双重 Release、过期加载不释放、池化格子归还位置
 - [ ] `OnInit` 与 `OnShown` 各 `Load()` 一次（首次重复计算，结果相同，无害）
 - [ ] 无 EditMode 测试；VM 已是纯 C#，可直接补
 

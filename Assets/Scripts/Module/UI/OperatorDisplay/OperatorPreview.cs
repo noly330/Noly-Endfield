@@ -65,7 +65,12 @@ namespace Endfield.Module.UI
 
             var prefab = await ResourcesLoader.Instance.Load<GameObject>(so.prefabAddress);
             if (prefab == null) return;
-            if (version != _displayVersion) return;   // 切换期间有过新请求，丢弃过期结果
+            if (version != _displayVersion)
+            {
+                // 过期结果：这次 Load 已把引用计数 +1，丢弃前必须还回去，否则每次快速切换漏一份
+                ResourcesLoader.Instance.Release(so.prefabAddress);
+                return;
+            }
 
             _character = Object.Instantiate(prefab, _mount);
             SetLayerRecursive(_character.transform, PreviewLayer);
@@ -103,11 +108,6 @@ namespace Endfield.Module.UI
             ClearCharacter();
             if (_rt != null) { _rt.Release(); _rt = null; }
             if (_stage != null) { Object.Destroy(_stage.gameObject); _stage = null; }
-            if (_loadedAddress != null)
-            {
-                ResourcesLoader.Instance.Release(_loadedAddress);
-                _loadedAddress = null;
-            }
         }
 
         private void EnsureStage()
@@ -155,13 +155,15 @@ namespace Endfield.Module.UI
 
         private void ClearCharacter()
         {
-            if(_loadedAddress != null)
-            {
-                ResourcesLoader.Instance.Release(_loadedAddress);
-            }
             if (_character != null) Object.Destroy(_character);
             _character = null;
 
+            // 与 Display 里的 Load 成对；释放后必须置空，保证本方法可重复调用
+            if (_loadedAddress != null)
+            {
+                ResourcesLoader.Instance.Release(_loadedAddress);
+                _loadedAddress = null;
+            }
         }
 
         private static void SetLayerRecursive(Transform t, int layer)

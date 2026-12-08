@@ -94,11 +94,17 @@ namespace Endfield.Core
                 _setupCell(kv.Key, kv.Value);
         }
 
-        /// <summary>视图销毁时调用：移除滚动监听，避免泄漏。</summary>
+        /// <summary>视图销毁时调用：移除滚动监听，并把在用格子还回池，避免池里留下被销毁的空引用。</summary>
         public void Dispose()
         {
             if (_scroll != null)
                 _scroll.onValueChanged.RemoveListener(_onValueChanged);
+
+            foreach (var kv in _active)
+            {
+                if (kv.Value != null) _pool.Release(kv.Value);
+            }
+            _active.Clear();
         }
     }
 }

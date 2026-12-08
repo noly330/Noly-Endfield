@@ -20,6 +20,7 @@ namespace Endfield.Core.Pool
     public class PrefabPool<T> : PrefabPoolBase where T : Component
     {
         private readonly ObjectPool<T> _pool;
+        private readonly Transform _parent;
 
         public PrefabPool(GameObject prefab,Transform parent = null, int defaultCapacity = 10, int maxSize = 100,
             bool collectionCheck = true)
@@ -27,6 +28,7 @@ namespace Endfield.Core.Pool
             if (prefab == null)
                 throw new ArgumentException("prefab 不能为 null");
 
+            _parent = parent;
             _pool = new ObjectPool<T>(
                 // 造新实例
                 createFunc: () => Object.Instantiate(prefab, parent).GetComponent<T>(),
@@ -43,7 +45,14 @@ namespace Endfield.Core.Pool
         }
 
         public T Get() => _pool.Get();
-        public void Release(T item) => _pool.Release(item);
+
+        public void Release(T item)
+        {
+            if (item == null) return;
+            // 归还时挪回池根：格子本来挂在界面节点下，界面销毁时会被一起删掉，池里就只剩空引用
+            if (_parent != null) item.transform.SetParent(_parent, false);
+            _pool.Release(item);
+        }
         public override void Clear() => _pool.Clear();
         public override int Count => _pool.Count;
     }
