@@ -19,6 +19,9 @@ namespace Endfield.Core
         void Hide();
 
         void Destroy();
-        
+
+        /// <summary>视图当前是否显示中</summary>
+        bool IsVisible { get; }
+
     }
 }

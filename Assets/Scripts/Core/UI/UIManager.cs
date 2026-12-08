@@ -51,6 +51,9 @@ namespace Endfield.Core
             // 已缓存：只走 Show → OnShown
             if (_viewCache.TryGetValue(entry.PrefabPath, out var cachedView))
             {
+                // 已经显示就不重复 Show：否则 OnShown 会再跑一遍
+                if (cachedView.IsVisible) return;
+
                 cachedView.Show(data);
                 if (layer == UILayer.Pop) _viewStack.Push(cachedView);
                 return;

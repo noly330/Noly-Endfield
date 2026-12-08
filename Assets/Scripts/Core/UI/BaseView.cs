@@ -18,6 +18,8 @@ namespace Endfield.Core
         protected IObjectResolver Container { get; set; }  //在UIManager.OpenView时注入
         protected Transform RootTransform { get; private set; }
         protected GameObject RootGameObject => RootTransform == null ? null : RootTransform.gameObject;
+        /// <summary>是否显示中。</summary>
+        public bool IsVisible => RootGameObject != null && RootGameObject.activeSelf;
         /// <summary>视图级资源作用域：由 UIManager 创建并移交，视图销毁时统一释放。</summary>
         protected ResourceScope Scope { get; private set; }
         //组件缓存

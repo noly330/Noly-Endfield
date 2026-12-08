@@ -23,6 +23,8 @@ namespace Endfield.Core
         private readonly Dictionary<string, Component> _componentCache = new();
         public Transform transform { get; private set; }
         public GameObject gameObject { get; private set; }
+        /// <summary>是否显示中（只看自身）。</summary>
+        public bool IsVisible => gameObject != null && gameObject.activeSelf;
         public RectTransform transformRect => transform.GetComponent<RectTransform>();
 
         public async UniTask Initialize(Transform parent, ResourceScope scope = null)
