@@ -1,4 +1,5 @@
 using System.Reflection;
+using Endfield.Core.MVVM;
 using Endfield.Data.User;
 using UnityEngine;
 using VContainer;
@@ -24,6 +25,12 @@ namespace Endfield.Core
                 {
                     // 1. 反射扫描：所有 BaseModel 子类自动注册为单例
                     builder.Register(type, Lifetime.Singleton).AsSelf();
+                }
+
+                // 所有 BaseViewModel 子类注册为瞬时（每次打开界面都是新状态）
+                if (type.IsSubclassOf(typeof(BaseViewModel)) && !type.IsAbstract)
+                {
+                    builder.Register(type, Lifetime.Transient).AsSelf();
                 }
             }
 

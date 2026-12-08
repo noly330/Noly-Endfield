@@ -1,12 +1,14 @@
 # MVVM 改造计划
 
-> 2026-11-16 | `refactor/mvvm-ui` | 草稿
+> 2026-11-16 | `refactor/mvvm-ui` | 已完成（第 1、2 步）
 
 ## 结论
 
 UI 层引入 ViewModel：**View 只绑定显示、ViewModel 持状态与命令、Model 只留业务数据**。
 分 5 步增量改造，每步可编译可运行；先用 `OperatorDisplay` 打通模式，再推广到其余界面。
 战斗 / 角色逻辑（`Character/`、FSM）**不纳入**本次改造。
+
+> 实施结论见笔记：[mvvm.md](../Notes/Unity/mvvm.md)
 
 ## 问题
 

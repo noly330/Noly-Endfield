@@ -1,5 +1,8 @@
+using System;
 using System.Collections.Generic;
 using Cysharp.Threading.Tasks;
+using Endfield.Core.MVVM;
+using Endfield.Core.Reactive;
 using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.UI;
@@ -21,6 +24,9 @@ namespace Endfield.Core
         private readonly Dictionary<string, Component> _componentCache = new Dictionary<string, Component>();
         // 由本视图创建的子 Widget：销毁视图时一并销毁，确保它们的资源作用域被释放
         private readonly List<BaseWidget> _widgets = new();
+        /// <summary>绑定句柄容器：Destroy 时统一退订。</summary>
+        protected readonly CompositeDisposable Bindings = new();
+
         public virtual async UniTask Initialize(Transform root, ResourceScope scope = null)
         {
             Scope = scope;
@@ -59,12 +65,13 @@ namespace Endfield.Core
             if (RootGameObject != null) RootGameObject.SetActive(false);
             OnHidden();
         }
-        public void Destroy()
+        public virtual void Destroy()
         {
             if (RootTransform == null && Scope == null) return;   // 幂等：重复 Destroy 直接忽略
 
             OnHidden();
             OnDestroy();
+            Bindings.Dispose();
 
             foreach (var widget in _widgets)
                 widget.Destroy();
@@ -121,6 +128,20 @@ namespace Endfield.Core
         }
 
         /// <summary>
+        /// 订阅可绑定属性，并用当前值立即刷新一次。句柄自动进 Bindings，视图销毁时统一退订。
+        /// </summary>
+        protected void Bind<T>(BindableProperty<T> property, Action<T> handler)
+        {
+            //语法糖，也就是addto的方法，如果不用语法糖要这样写：
+            // 编译器实际生成：
+            //DisposableExtensions.AddTo(
+            //    property.Subscribe(handler, invokeNow: true),   // 第 1 个参数
+            //    Bindings                                        // 第 2 个参数
+            //);
+            property?.Subscribe(handler, invokeNow: true).AddTo(Bindings);
+        }
+
+        /// <summary>
         /// 初始化
         /// </summary>
         protected virtual UniTask OnInit(Transform root) => UniTask.CompletedTask;
@@ -144,6 +165,29 @@ namespace Endfield.Core
         /// </summary>
         protected virtual void OnDestroy()
         {
+        }
+    }
+
+    /// <summary>
+    /// 带 ViewModel 的视图基类。ViewModel 由 VContainer 以 Transient 注入：
+    /// 每次打开界面拿到新实例，Destroy 时一并 Dispose。
+    /// </summary>
+    public abstract class BaseView<TViewModel> : BaseView where TViewModel : BaseViewModel
+    {
+        [Inject] protected TViewModel ViewModel { get; set; }
+
+        public override async UniTask Initialize(Transform root, ResourceScope scope = null)
+        {
+            // 泛型基类上的成员注入依赖容器实现，这里兜底一次
+            if (ViewModel == null) ViewModel = Container.Resolve<TViewModel>();
+            await base.Initialize(root, scope);
+        }
+
+        public override void Destroy()
+        {
+            base.Destroy();
+            ViewModel?.Dispose();
+            ViewModel = null;
         }
     }
 }
