@@ -18,7 +18,6 @@ namespace Endfield.Module.UI
         private RectTransform _starSample;
         private VirtualScrollList<OperatorAvatarItem> _scrollList;
         private OperatorPreview _preview;
-        private bool _escSubscribed;
 
         private TextMeshProUGUI _name;
         private TextMeshProUGUI _hp;
@@ -122,10 +121,7 @@ namespace Endfield.Module.UI
             ViewModel.Load();                 // 重开复位到第一个干员；属性没变不会重复刷新
 
             if (InputService.Current != null)
-            {
                 InputService.Current.OnCloseView += OnEscape;
-                _escSubscribed = true;
-            }
             InputService.Current?.SetPlayerInputEnabled(false);   // 打开 → 冻结角色输入
             _preview?.SetVisible(true);
             Cursor.visible = true;
@@ -154,9 +150,8 @@ namespace Endfield.Module.UI
 
         private void UnsubscribeEscape()
         {
-            if (_escSubscribed && InputService.Current != null)
+            if (InputService.Current != null)
                 InputService.Current.OnCloseView -= OnEscape;
-            _escSubscribed = false;
         }
 
         private void OnEscape()

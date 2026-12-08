@@ -65,7 +65,6 @@ ViewModel.DoSomething(arg);                         // 4 用户操作只调 VM
 ## 遗留
 
 - [ ] `BaseWidget` 还没接 ViewModel（CombatHUD 的 `LinkBannerWidget` / `LinkQueueWidget`）
-- [ ] `TopToolBarView` 仍是逐按钮 `AddListener`，未改 Command
 - [ ] `OnInit` 与 `OnShown` 各 `Load()` 一次（首次重复计算，结果相同，无害）
 - [ ] 无 EditMode 测试；VM 已是纯 C#，可直接补
 
@@ -75,4 +74,5 @@ ViewModel.DoSomething(arg);                         // 4 用户操作只调 VM
 - `Assets/Scripts/Core/MVVM/BaseViewModel.cs`
 - `Assets/Scripts/Core/UI/BaseView.cs`、`BaseWidget.cs`
 - `Assets/Scripts/Module/UI/OperatorDisplay/{OperatorDisplayView,OperatorDisplayViewModel}.cs`
+- `Assets/Scripts/Module/UI/TopToolBar/{TopToolBarView,TopToolBarViewModel}.cs`
 - `Docs/Design/2026-11-16-mvvm-refactor-plan.md`
