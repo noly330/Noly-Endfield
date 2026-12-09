@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using Cysharp.Threading.Tasks;
+using UnityEngine;
 using UnityEngine.AddressableAssets;
 
 namespace Endfield.Data.Catalog
@@ -24,6 +25,9 @@ namespace Endfield.Data.Catalog
             IsBuilt = false;
 
             var locations = await Addressables.LoadResourceLocationsAsync(OperatorLabel, typeof(OperatorSO)).Task;
+            if (locations.Count == 0)
+                Debug.LogWarning("[OperatorCatalog] Operator label 没有加载到任何 OperatorSO");
+
             foreach (var loc in locations)
             {
                 var so = await Addressables.LoadAssetAsync<OperatorSO>(loc).Task;

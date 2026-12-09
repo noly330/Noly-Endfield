@@ -125,6 +125,7 @@ namespace Endfield
             var ids = UserDataService.Instance.Current?.teamSlotIds;
             if (ids == null || slot < 0 || slot >= ids.Count) return null;
             var so = OperatorCatalog.Get(ids[slot]);
+            if (so == null) return null;
             return _operators.TryGetValue(so, out var op) ? op : null;
         }
 

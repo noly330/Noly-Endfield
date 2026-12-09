@@ -1,0 +1,100 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bbb281ee3bf0b054c82ac2347e9e782c, type: 3}
+  m_Name: HotUpdate
+  m_EditorClassIdentifier: 
+  m_GroupName: HotUpdate
+  m_Data:
+    m_SerializedData: []
+  m_GUID: dcad3fbe6e7a77d48a4b31d1ef126d77
+  m_SerializeEntries:
+  - m_GUID: 063e09da8ef5f374dae454490f2437e8
+    m_Address: Assets/HotUpdateRes/AOT/Unity.Addressables.dll.bytes
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 15f577dc3542fe6458d799a5eb150ebe
+    m_Address: Assets/HotUpdateRes/AOT/BehaviorDesigner.Runtime.dll.bytes
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 25b9deb342a1d6c4db3e7ab8f7e20f13
+    m_Address: Assets/HotUpdateRes/AOT/DOTween.dll.bytes
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 3b77d4b2578783a4f9de02c6d99dcc99
+    m_Address: Assets/HotUpdateRes/AOT/System.Core.dll.bytes
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 4415d15d8b2ec864fbabf150a93b812b
+    m_Address: Assets/HotUpdateRes/AOT/Unity.VisualScripting.Core.dll.bytes
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 6dc13d4c006aca74ab9458674bd1d68d
+    m_Address: Assets/HotUpdateRes/AOT/VContainer.dll.bytes
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 7104f31ca8506cb44b72d9cee048055a
+    m_Address: Assets/HotUpdateRes/AOT/System.dll.bytes
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 739fe4b4d6b4005438784b62c0d73a73
+    m_Address: Assets/HotUpdateRes/AOT/UnityEngine.JSONSerializeModule.dll.bytes
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 7c0ae166601d48140a0ac7cfcb9fc102
+    m_Address: Assets/HotUpdateRes/AOT/UniTask.dll.bytes
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 8a3e23fa6baf3b34b8b6c5239c73c413
+    m_Address: Assets/HotUpdateRes/hotupdate_manifest.json
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: b4a4bf879339dec419d453a130030ad6
+    m_Address: Assets/HotUpdateRes/AOT/Unity.InputSystem.dll.bytes
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: b7ec37fbeb394bc4c85524e7e6a2b673
+    m_Address: Assets/HotUpdateRes/AOT/Unity.ResourceManager.dll.bytes
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: c190e4cb6084da54e8f101d0904c0fbe
+    m_Address: Assets/HotUpdateRes/Assembly-CSharp.dll.bytes
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: dd4b8a33b1112fa4a950ac34431dba43
+    m_Address: Assets/HotUpdateRes/AOT/mscorlib.dll.bytes
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: f1e261cb57bc20344a9e831d484a6752
+    m_Address: Assets/HotUpdateRes/AOT/UnityEngine.CoreModule.dll.bytes
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  m_ReadOnly: 0
+  m_Settings: {fileID: 11400000, guid: 7c9683db4bfcaad40943faba0821cdbe, type: 2}
+  m_SchemaSet:
+    m_Schemas:
+    - {fileID: 11400000, guid: fcc0f0f4de5c35941b0b1c5df1be5088, type: 2}
+    - {fileID: 11400000, guid: 13dcac5cac10ae442a9e47dc37dd310e, type: 2}

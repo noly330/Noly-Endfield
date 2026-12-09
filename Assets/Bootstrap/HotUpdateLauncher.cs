@@ -1,19 +1,17 @@
 using System;
-using System.IO;
 using System.Reflection;
-using System.Threading.Tasks;
 using Cysharp.Threading.Tasks;
 using HybridCLR;
 using UnityEngine;
-using UnityEngine.SceneManagement;
 using UnityEngine.AddressableAssets;
 using UnityEngine.ResourceManagement.AsyncOperations;
 using UnityEngine.ResourceManagement.ResourceProviders;
+using UnityEngine.SceneManagement;
 
 namespace Endfield.Bootstrap
 {
     /// <summary>
-    /// 热更启动器：从 StreamingAssets 加载热更程序集和 AOT 元数据，
+    /// 热更启动器：从 Addressables 加载热更程序集和 AOT 元数据，
     /// 加载完成后再进入游戏场景。
     ///
     /// 该脚本必须位于 AOT 程序集。它负责加载被排除出主包的热更程序集，
@@ -22,8 +20,8 @@ namespace Endfield.Bootstrap
     public class HotUpdateLauncher : MonoBehaviour
     {
         private const string GameSceneKey = "Assets/Scenes/GameLauncher.unity";
-        private const string HybridUpdateDir = "HybridUpdate";
-        private const string ManifestFileName = "hotupdate_manifest.json";
+        private const string HotUpdateResRoot = "Assets/HotUpdateRes";
+        private const string ManifestKey = "Assets/HotUpdateRes/hotupdate_manifest.json";
 
         private string _status = "准备加载热更...";
         private AsyncOperationHandle<SceneInstance> _sceneHandle;
@@ -42,26 +40,31 @@ namespace Endfield.Bootstrap
 
         /// <summary>
         /// 加载流程：
-        /// 1. 读取 manifest，确定要加载的热更程序集和 AOT 元数据；
-        /// 2. 先补充 AOT 元数据，保证热更代码可以使用 AOT 泛型；
-        /// 3. 再加载热更程序集；
+        /// 1. 初始化 Addressables，读取 manifest；
+        /// 2. 补充 AOT 元数据，保证热更代码可以使用 AOT 泛型；
+        /// 3. 加载热更程序集；
         /// 4. 最后加载游戏场景。
         /// </summary>
         private async UniTaskVoid LoadAndEnterGame()
         {
             try
             {
-                // TODO: 当前只做本地文件加载；后续接入 Addressables 的 catalog 检查、下载和失败重试。
-                string root = Path.Combine(Application.streamingAssetsPath, HybridUpdateDir);
-                string manifestPath = Path.Combine(root, ManifestFileName);
-                if (!File.Exists(manifestPath))
+                // TODO: 增加 catalog 更新检查、下载大小提示和失败重试。
+                _status = "初始化 Addressables...";
+                await Addressables.InitializeAsync().Task;
+
+                _status = "读取 manifest...";
+                var manifestHandle = Addressables.LoadAssetAsync<TextAsset>(ManifestKey);
+                TextAsset manifestAsset = await manifestHandle.Task;
+                if (manifestAsset == null)
                 {
-                    Fail($"找不到 manifest：{manifestPath}");
+                    Fail($"找不到 manifest：{ManifestKey}");
+                    Addressables.Release(manifestHandle);
                     return;
                 }
 
-                _status = "读取 manifest...";
-                var manifest = JsonUtility.FromJson<HotUpdateManifest>(File.ReadAllText(manifestPath));
+                var manifest = JsonUtility.FromJson<HotUpdateManifest>(manifestAsset.text);
+                Addressables.Release(manifestHandle);
                 if (manifest == null || manifest.hotUpdateAssemblies == null || manifest.hotUpdateAssemblies.Length == 0)
                 {
                     Fail("manifest 无效或没有热更程序集");
@@ -75,17 +78,20 @@ namespace Endfield.Bootstrap
                 {
                     foreach (string assemblyName in manifest.aotMetadataAssemblies)
                     {
-                        string dllPath = Path.Combine(root, "AOT", assemblyName + ".dll.bytes");
-                        if (!File.Exists(dllPath))
+                        string key = $"{HotUpdateResRoot}/AOT/{assemblyName}.dll.bytes";
+                        var aotHandle = Addressables.LoadAssetAsync<TextAsset>(key);
+                        TextAsset aotAsset = await aotHandle.Task;
+                        if (aotAsset == null)
                         {
-                            Fail($"找不到 AOT 元数据：{dllPath}");
+                            Fail($"找不到 AOT 元数据：{key}");
+                            Addressables.Release(aotHandle);
                             return;
                         }
 
                         _status = $"加载 AOT 元数据：{assemblyName}";
-                        byte[] dllBytes = File.ReadAllBytes(dllPath);
                         LoadImageErrorCode error = RuntimeApi.LoadMetadataForAOTAssembly(
-                            dllBytes, HomologousImageMode.SuperSet);
+                            aotAsset.bytes, HomologousImageMode.SuperSet);
+                        Addressables.Release(aotHandle);
                         if (error != LoadImageErrorCode.OK)
                         {
                             Fail($"AOT 元数据加载失败：{assemblyName}，{error}");
@@ -98,18 +104,26 @@ namespace Endfield.Bootstrap
                 //    AOT 元数据已在上一步补充，这里再加载业务 DLL。
                 foreach (string assemblyName in manifest.hotUpdateAssemblies)
                 {
-                    string dllPath = Path.Combine(root, assemblyName + ".dll.bytes");
-                    if (!File.Exists(dllPath))
+                    string key = $"{HotUpdateResRoot}/{assemblyName}.dll.bytes";
+                    var dllHandle = Addressables.LoadAssetAsync<TextAsset>(key);
+                    TextAsset dllAsset = await dllHandle.Task;
+                    if (dllAsset == null)
                     {
-                        Fail($"找不到热更 DLL：{dllPath}");
+                        Fail($"找不到热更 DLL：{key}");
+                        Addressables.Release(dllHandle);
                         return;
                     }
 
                     _status = $"加载热更程序集：{assemblyName}";
-                    byte[] dllBytes = File.ReadAllBytes(dllPath);
-                    Assembly.Load(dllBytes);
-                    // Assembly.Load 会复制一份字节，不需要在外部保留 dllBytes。
+                    Assembly.Load(dllAsset.bytes);
+                    Addressables.Release(dllHandle);
                 }
+
+                // 3. 热更程序集加载完成后重载 catalog。
+                //    Addressables 初始化时热更类型还不存在，会被缓存成 System.Object；
+                //    重载后 OperatorSO 等热更类型才能被正确解析。
+                _status = "重载 Addressables catalog...";
+                await Addressables.LoadContentCatalogAsync($"{Addressables.RuntimePath}/catalog.json").Task;
 
                 _status = "进入游戏...";
                 await UniTask.NextFrame();
@@ -121,6 +135,10 @@ namespace Endfield.Bootstrap
             }
         }
 
+        /// <summary>
+        /// 初始化 Addressables 并加载游戏场景。
+        /// GameLauncher 必须标记为 Addressable，否则这里会加载失败。
+        /// </summary>
         private async UniTask LoadGameScene()
         {
             _status = "初始化 Addressables...";
@@ -133,7 +151,6 @@ namespace Endfield.Bootstrap
 
             Debug.Log("[HotUpdateLauncher] 游戏场景加载完成");
         }
-
 
         /// <summary>
         /// 加载失败时停留在启动场景，并显示错误信息。
