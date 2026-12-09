@@ -1,0 +1,20 @@
+{
+    "hotUpdateAssemblies": [
+        "Assembly-CSharp"
+    ],
+    "aotMetadataAssemblies": [
+        "BehaviorDesigner.Runtime",
+        "DOTween",
+        "System.Core",
+        "System",
+        "UniTask",
+        "Unity.Addressables",
+        "Unity.InputSystem",
+        "Unity.ResourceManager",
+        "Unity.VisualScripting.Core",
+        "UnityEngine.CoreModule",
+        "UnityEngine.JSONSerializeModule",
+        "VContainer",
+        "mscorlib"
+    ]
+}
