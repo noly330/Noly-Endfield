@@ -27,6 +27,7 @@ Docs/
 | TODO | 资源管理问题修复 TODO | 2026-11-10 | 待执行 | [2026-11-10-resource-fix-todo.md](Design/2026-11-10-resource-fix-todo.md) |
 | 计划 | UI 层 MVVM 改造计划 | 2026-11-16 | 已完成（第 1、2 步）· `refactor/mvvm-ui` | [2026-11-16-mvvm-refactor-plan.md](Design/2026-11-16-mvvm-refactor-plan.md) |
 | Unity / 架构 | Unity MVVM：本项目的落地写法 | 2026-12-08 | 当前版本 | [mvvm.md](Notes/Unity/mvvm.md) |
+| 计划 | 热更新接入计划（Addressables + HybridCLR） | 2026-12-08 | 进行中（第 1 步未开始） | [2026-12-08-hotupdate-plan.md](Design/2026-12-08-hotupdate-plan.md) |
 
 ## 笔记规范
 
