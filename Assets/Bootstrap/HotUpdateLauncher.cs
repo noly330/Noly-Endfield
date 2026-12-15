@@ -49,9 +49,18 @@ namespace Endfield.Bootstrap
         {
             try
             {
-                // TODO: 增加 catalog 更新检查、下载大小提示和失败重试。
+                // TODO: 增加下载大小提示和失败重试。
                 _status = "初始化 Addressables...";
                 await Addressables.InitializeAsync().Task;
+
+                // 检查远程 catalog 是否有新版本。
+                _status = "检查 catalog 更新...";
+                var catalogs = await Addressables.CheckForCatalogUpdates(false).Task;
+                if (catalogs != null && catalogs.Count > 0)
+                {
+                    _status = $"更新 catalog（{catalogs.Count} 个）...";
+                    await Addressables.UpdateCatalogs(catalogs, false).Task;
+                }
 
                 _status = "读取 manifest...";
                 var manifestHandle = Addressables.LoadAssetAsync<TextAsset>(ManifestKey);
