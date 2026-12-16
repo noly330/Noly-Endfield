@@ -16,7 +16,102 @@ MonoBehaviour:
   m_Data:
     m_SerializedData: []
   m_GUID: 8836d9ddaf048864f933300baf3121fb
-  m_SerializeEntries: []
+  m_SerializeEntries:
+  - m_GUID: 0a12b9742e004d646819f15ee7eccf28
+    m_Address: "Assets/Res/UI/Texture/TopToolBar/\u5C0F\u80CC\u5305\u6309\u94AE.png"
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 0b8da7f8345d6de40b7d632d8f1b7d98
+    m_Address: "Assets/Res/UI/Texture/Common/\u9632\u5FA1\u529B.png"
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 30e34bd25a115524787d53f94cc6060d
+    m_Address: "Assets/Res/UI/Texture/Character/\u5854\u9732\u62C9.png"
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 4e58656872b648040b6f258f2adf1c8f
+    m_Address: "Assets/Res/UI/Texture/Character/\u6BD4\u5229\u5934\u50CF.png"
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 4fb2e320f8799c843ab6993478db9a90
+    m_Address: "Assets/Res/UI/Texture/Character/\u53EF\u7433\u8FDE\u643A\u6280.jpg"
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 6ed258841f1a3db42ac7372fda181042
+    m_Address: "Assets/Res/UI/Texture/TopToolBar/\u4EFB\u52A1UI.png"
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 71f8632a9b8dd8c4aa1a1b6f3621f040
+    m_Address: "Assets/Res/UI/Texture/Character/\u6BD4\u5229\u8FDE\u643A\u6280.jpg"
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 7b0d1e528f433f040b1925ffdffe768f
+    m_Address: Assets/Res/UI/Texture/TopToolBar/OperatorCharacter.png
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 85d1f04090d4c4c4a837d6950c17ef97
+    m_Address: Assets/Res/UI/Texture/Common/HealthIcon.png
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: a0174cf774f802f45b23d46b059f0a67
+    m_Address: "Assets/Res/UI/Texture/Character/\u5B89\u6BD4\u5934\u50CF.png"
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: aa9c566ab1332c14eac3543f7ea96e04
+    m_Address: "Assets/Res/UI/Texture/Character/\u89D2\u8272\u5C55\u793A\u754C\u9762\u80CC\u666F.png"
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: b14efda0314a0c84281bb76e62bc2a89
+    m_Address: "Assets/Res/UI/Texture/Common/\u653B\u51FB\u529B.png"
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: b5f225ec894ca064cacaf5cfb68322b7
+    m_Address: "Assets/Res/UI/Texture/TopToolBar/\u7F16\u961F\u6309\u94AE.png"
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: c8f5076412caf93498f8fc0697ea4849
+    m_Address: "Assets/Res/UI/Texture/TopToolBar/\u62BD\u5361\u6309\u94AE.png"
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: d0addeb6a1656f14793f3ce7e4a4e8ed
+    m_Address: "Assets/Res/UI/Texture/TopToolBar/\u5546\u5E97\u6309\u94AE.png"
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: d4e45eb21195b3841b51ab71d82e53b6
+    m_Address: "Assets/Res/UI/Texture/Character/\u5B89\u6BD4\u8FDE\u643A\u6280.jpg"
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: df09b5a8e721716449cb74d75c871df0
+    m_Address: "Assets/Res/UI/Texture/TopToolBar/\u6D3B\u52A8\u6309\u94AE.png"
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: ef0343353f23ef041a63cbe87834ea5c
+    m_Address: "Assets/Res/UI/Texture/Character/\u53EF\u7433\u5934\u50CFkoutu.png"
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: fc8eca3aec2f98d43b0a73ac8a8545b1
+    m_Address: "Assets/Res/UI/Texture/Common/\u661F\u7EA7.png"
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
   m_ReadOnly: 0
   m_Settings: {fileID: 11400000, guid: 7c9683db4bfcaad40943faba0821cdbe, type: 2}
   m_SchemaSet:
